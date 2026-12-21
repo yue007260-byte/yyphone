@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="#c96f52" />
+<link rel="icon" href="data:," />
 <title>小手机</title>
 <style>
   :root{
@@ -300,7 +301,7 @@
     color:var(--ink);cursor:pointer;font-family:inherit;
     transition:transform .16s ease, background .22s ease, border-color .22s ease, color .22s ease;
   }
-  .role-btn.is-me{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:var(--accent-deep);color:var(--on-accent);box-shadow:0 6px 18px var(--accent-glow);}
+  .role-btn,.role-btn.is-me{background:#d9bda4;border-color:rgba(255,255,255,.7);color:#614b39;box-shadow:0 5px 15px rgba(102,75,51,.13);}
   .role-btn:active{transform:scale(.92);}
   .role-btn svg{display:block;}
 
@@ -314,9 +315,9 @@
 
   .send-btn{
     flex:none;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
-    display:grid;place-items:center;color:var(--on-accent);
-    background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    box-shadow:0 6px 18px var(--accent-glow);
+    display:grid;place-items:center;color:#614b39;
+    background:#d9bda4;border:1px solid rgba(255,255,255,.7);
+    box-shadow:0 5px 15px rgba(102,75,51,.13);
     transition:transform .16s ease;
   }
   .send-btn:active{transform:scale(.92);}
@@ -1198,6 +1199,62 @@
   .library-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
   .library-thumb.sticker img{object-fit:contain;}
 
+  /* 言：透明毛玻璃语音簿 */
+  #app-yan{background:#a48e79;color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;}
+  .yan-backdrop{position:absolute;inset:0;background:linear-gradient(145deg,rgba(238,218,193,.2),rgba(70,60,53,.42)),linear-gradient(155deg,#8d9d91,#c4a382 48%,#9d7867);background-size:cover;background-position:center;pointer-events:none;}
+  .yan-backdrop::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,31,27,.12),rgba(35,31,27,.42));pointer-events:none;}
+  #app-yan .app-header{position:relative;z-index:2;background:rgba(255,255,255,.1);border-bottom-color:rgba(255,255,255,.22);backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);}
+  #app-yan .app-header h2,#app-yan .icon-btn{color:#fff;}
+  #app-yan .icon-btn{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3);}
+  .yan-body{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 14px calc(34px + env(safe-area-inset-bottom));}
+  .yan-intro{display:flex;align-items:flex-end;justify-content:space-between;margin:0 4px 18px;text-shadow:0 1px 12px rgba(30,25,20,.2);}
+  .yan-intro strong{font-family:"Songti SC","STSong",serif;font-size:32px;font-weight:400;letter-spacing:8px;}
+  .yan-intro small{display:block;margin-top:6px;font-size:9px;letter-spacing:3px;opacity:.7;}
+  .yan-intro>span{font-size:11px;letter-spacing:1px;opacity:.82;}
+  .yan-actions{display:flex;gap:8px;overflow-x:auto;padding:0 0 18px;scrollbar-width:none;}
+  .yan-actions::-webkit-scrollbar{display:none;}
+  .yan-action{flex:none;min-height:44px;padding:10px 14px;border:1px solid rgba(255,255,255,.32);border-radius:14px;background:rgba(255,255,255,.13);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#fff;font:500 12px inherit;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.16);}
+  .yan-action:active{background:rgba(255,255,255,.24);transform:scale(.97);}
+  .yan-action:disabled{opacity:.45;cursor:default;transform:none;}
+  .yan-list{display:grid;gap:16px;}
+  .yan-note{position:relative;min-height:164px;border:1px solid rgba(255,255,255,.38);border-radius:22px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07));background-size:cover;background-position:center;box-shadow:0 14px 34px rgba(35,29,24,.15),inset 0 1px 0 rgba(255,255,255,.24);animation:yan-note-in .45s both;}
+  .yan-note::before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,rgba(36,30,25,.42),rgba(36,30,25,.08) 58%,rgba(36,30,25,.24));pointer-events:none;}
+  .yan-glass{position:relative;min-height:164px;padding:16px;background:rgba(245,239,230,.12);backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);}
+  .yan-note-top{display:flex;align-items:center;gap:10px;}
+  .yan-play{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 16px rgba(30,25,20,.12);}
+  .yan-play svg{width:19px;height:19px;}
+  .yan-name{flex:1;min-width:0;border:0;border-bottom:1px solid rgba(255,255,255,.25);outline:0;background:transparent;color:#fff;font:500 15px inherit;padding:7px 2px;text-shadow:0 1px 6px rgba(30,25,20,.24);}
+  .yan-name::selection{background:#614b39;color:#fff;}
+  .yan-duration{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.5px;opacity:.86;white-space:nowrap;}
+  .yan-wave{display:flex;align-items:center;gap:3px;height:42px;margin:13px 0 8px;overflow:hidden;}
+  .yan-wave i{display:block;flex:1;min-width:2px;max-width:5px;height:calc(var(--h)*1%);min-height:3px;border-radius:3px;background:rgba(255,255,255,.7);transform-origin:center;}
+  .yan-note.playing .yan-wave i{animation:yan-sound .72s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.053s);}
+  .yan-note-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:rgba(255,255,255,.72);}
+  .yan-note-tools{display:flex;gap:6px;}
+  .yan-mini{border:0;background:transparent;color:rgba(255,255,255,.88);font:11px inherit;padding:7px 4px;cursor:pointer;}
+  .yan-mini:active{opacity:.55;}
+  .yan-empty{padding:70px 24px;text-align:center;color:rgba(255,255,255,.82);line-height:2;font-size:13px;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.16);}
+  .yan-empty strong{display:block;font-family:"Songti SC","STSong",serif;font-weight:400;font-size:22px;letter-spacing:3px;margin-bottom:8px;color:#fff;}
+  .yan-cut-info{font-size:12px;line-height:1.7;color:var(--ink-dim);margin-bottom:12px;}
+  .yan-wave-editor{position:relative;padding:8px 0 2px;}
+  #yanWaveCanvas{display:block;width:100%;height:150px;border-radius:12px;background:#e8e0d6;touch-action:none;cursor:crosshair;}
+  .yan-cut-times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+  .yan-cut-times label{font-size:11px;color:var(--ink-dim);}
+  .yan-cut-times input{display:block;width:100%;margin-top:5px;border:1px solid rgba(51,43,74,.12);border-radius:10px;background:#fff;color:var(--ink);padding:10px;font:14px inherit;}
+  .yan-cut-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px;}
+  .yan-cut-controls .btn{min-height:42px;padding:9px 12px;font-size:12px;}
+  .yan-cut-controls input{width:62px;border:1px solid rgba(51,43,74,.12);border-radius:10px;padding:10px 7px;color:var(--ink);font:13px inherit;}
+  .yan-segments{margin-top:14px;border-top:1px solid rgba(51,43,74,.09);}
+  .yan-segment{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid rgba(51,43,74,.08);font-size:12px;}
+  .yan-segment strong{flex:1;font-weight:550;}
+  .yan-segment span{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink-dim);}
+  .yan-segment button{border:0;background:transparent;color:#9c5449;font:12px inherit;padding:8px;cursor:pointer;}
+  .yan-cut-status{min-height:20px;margin-top:10px;font-size:11px;color:var(--ink-dim);line-height:1.6;}
+  #yanCutPreview{width:100%;height:42px;margin-top:4px;}
+  @keyframes yan-sound{from{transform:scaleY(.4);opacity:.55}to{transform:scaleY(1);opacity:1}}
+  @keyframes yan-note-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.yan-note,.yan-note.playing .yan-wave i{animation:none;}}
+
   .home-widget{position:absolute;z-index:4;border:1px solid rgba(255,255,255,.5);border-radius:20px;overflow:hidden;background:rgba(245,243,235,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 26px rgba(20,25,20,.16);color:#fff;touch-action:manipulation;transition:transform .22s ease,box-shadow .18s ease;}
   .home-widget.dragging{z-index:40;transition:none;box-shadow:0 22px 45px rgba(20,25,20,.34);border-color:rgba(255,255,255,.85);}
   .home-widget.dragging .widget-open{cursor:grabbing;}
@@ -1369,8 +1426,11 @@
         </span>
         <span class="icon-label">设置</span>
       </button>
+      <button class="app-icon" data-app="yan" aria-label="言">
+        <span class="icon-box"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 3v18M16 7v10M20 10v4"/></svg></span>
+        <span class="icon-label">言</span>
+      </button>
     </div>
-    <div class="home-edit-tip">长按空白处添加小组件</div>
   </section>
 
   <section id="app-yychat" class="app-layer">
@@ -1694,6 +1754,22 @@
     <input type="file" id="diaryImageInput" accept="image/*" hidden />
   </section>
 
+  <section id="app-yan" class="app-layer">
+    <div class="yan-backdrop" id="yanBackdrop"></div>
+    <header class="app-header">
+      <button class="icon-btn" data-close-app aria-label="返回"><svg width="10" height="18" viewBox="0 0 10 18" fill="none"><path d="M8.5 1L1.5 9l7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h2>言</h2>
+      <button class="icon-btn" id="yanHeaderAdd" title="上传语音" aria-label="上传语音"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button>
+    </header>
+    <div class="yan-body">
+      <div class="yan-intro"><div><strong>言</strong><small>VOICE NOTES</small></div><span id="yanCount">0 条语音</span></div>
+      <div class="yan-actions"><button class="yan-action" id="yanUploadSingle">逐条上传</button><button class="yan-action" id="yanUploadLong">剪切长语音</button><button class="yan-action" id="yanApplyImage">一键套用图片</button></div>
+      <div class="yan-list" id="yanList"></div>
+    </div>
+    <input type="file" id="yanAudioInput" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+    <input type="file" id="yanImageInput" accept="image/*" hidden>
+  </section>
+
   <section id="app-settings" class="app-layer">
     <header class="app-header">
       <button class="icon-btn" data-close-app>
@@ -1917,6 +1993,17 @@
   <div class="modal-layer" id="cameraModal" hidden role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-head"><h3>拍摄照片</h3><button class="modal-close" id="cameraClose" aria-label="关闭相机">×</button></div><div class="camera-stage"><video id="cameraVideo" autoplay playsinline muted></video></div><div class="modal-actions"><button class="btn ghost" id="cameraSwitch">改用相册</button><button class="btn primary" id="cameraCapture">拍摄并保留</button></div></div></div>
   <div class="modal-layer" id="widgetModal" hidden role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-head"><h3 id="widgetModalTitle">添加桌面小组件</h3><button class="modal-close" data-close-modal="widgetModal" aria-label="关闭">×</button></div><div class="modal-content" id="widgetModalContent"></div></div></div>
   <div class="modal-layer" id="backupModal" hidden role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-content"><div class="backup-modal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2"/></svg></div><h3 style="text-align:center;font-size:20px;">该备份小手机啦</h3><p style="text-align:center;color:var(--ink-dim);margin-top:8px;">距离上次提醒已经 15 天。导出完整备份，照片、聊天、日记和信件都能一起带走。</p></div><div class="modal-actions"><button class="btn ghost" id="backupLater">稍后再说</button><button class="btn primary" id="backupNow">立即备份</button></div></div></div>
+  <div class="modal-layer" id="yanCutModal" hidden role="dialog" aria-modal="true" aria-labelledby="yanCutTitle">
+    <div class="modal-panel"><div class="modal-head"><h3 id="yanCutTitle">剪切长语音</h3><button class="modal-close" id="yanCutClose" aria-label="关闭">×</button></div>
+      <div class="modal-content"><div class="yan-cut-info" id="yanCutInfo">上传一段长语音后，在波形上拖动起止点。</div><audio id="yanCutPreview" controls preload="metadata"></audio>
+        <div class="yan-wave-editor"><canvas id="yanWaveCanvas" aria-label="拖动波形上的起止点选择语音片段"></canvas></div>
+        <div class="yan-cut-times"><label>起点（秒）<input id="yanCutStart" type="number" min="0" step="0.1" value="0"></label><label>终点（秒）<input id="yanCutEnd" type="number" min="0" step="0.1" value="10"></label></div>
+        <div class="yan-cut-controls"><button class="btn ghost" id="yanPreviewSegment">试听选区</button><button class="btn ghost" id="yanAddSegment">添加选区为一段</button></div>
+        <div class="yan-cut-controls"><span style="font-size:12px;color:var(--ink-dim);">每</span><input id="yanCutStep" type="number" min="1" max="600" step="1" value="10" aria-label="均分秒数"><span style="font-size:12px;color:var(--ink-dim);">秒</span><button class="btn ghost" id="yanEqualSegments">整段均分</button></div>
+        <div class="yan-segments" id="yanSegments"></div><div class="yan-cut-status" id="yanCutStatus"></div>
+      </div><div class="modal-actions"><button class="btn ghost" id="yanCutCancel">取消</button><button class="btn primary" id="yanCutSave">保存全部分段</button></div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -2063,7 +2150,7 @@
     return trMinorArt(card.suit, card.rank);
   }
 
-  const DEFAULT_LAYOUT = { yychat:{row:0,col:0}, gomoku:{row:0,col:1}, mailbox:{row:0,col:2}, tarot:{row:0,col:3}, album:{row:1,col:0}, diary:{row:1,col:1}, settings:{row:1,col:2} };
+  const DEFAULT_LAYOUT = { yychat:{row:0,col:0}, gomoku:{row:0,col:1}, mailbox:{row:0,col:2}, tarot:{row:0,col:3}, album:{row:1,col:0}, diary:{row:1,col:1}, settings:{row:1,col:2}, yan:{row:1,col:3} };
   const DEFAULT_STATE = {
     names:{a:'小可爱', b:'小朋友'},
     chatNames:{them:'对方', me:'我'},
@@ -2076,6 +2163,7 @@
     tarot:{ question:'', cards:[], view:'draw', messages:[] },
     album:{ photos:[] },
     diary:{ entries:[] },
+    yan:{ clips:[], images:{} },
     library:{ papers:[], stickers:[] },
     widgets:[],
     backup:{ lastReminderAt:Date.now(), lastExportAt:0, lastRestorePointAt:0 }
@@ -2103,6 +2191,11 @@
     if(!('draft' in merged.mailbox)) merged.mailbox.draft = null;
     merged.album = {photos:Array.isArray(s.album && s.album.photos) ? s.album.photos.filter(function(p){return p && typeof p.src==='string';}) : []};
     merged.diary = {entries:Array.isArray(s.diary && s.diary.entries) ? s.diary.entries : []};
+    const yanRaw=s.yan&&typeof s.yan==='object'?s.yan:{};
+    merged.yan={
+      clips:Array.isArray(yanRaw.clips)?yanRaw.clips.filter(function(c){return c&&typeof c.id==='string';}).map(function(c){return {id:c.id,name:typeof c.name==='string'?c.name:'一条声音',duration:Number.isFinite(Number(c.duration))?Math.max(0,Number(c.duration)):0,imageId:typeof c.imageId==='string'?c.imageId:'',src:typeof c.src==='string'?c.src:'',createdAt:Number(c.createdAt)||Date.now()};}):[],
+      images:yanRaw.images&&typeof yanRaw.images==='object'?yanRaw.images:{}
+    };
     merged.library = {
       papers:Array.isArray(s.library && s.library.papers) ? s.library.papers : [],
       stickers:Array.isArray(s.library && s.library.stickers) ? s.library.stickers : []
@@ -2266,6 +2359,7 @@
     cb.style.backgroundImage = state.chatBg ? 'url("'+state.chatBg+'")' : '';
     const tw = $('#trWrap');
     if(tw) tw.style.backgroundImage = state.tarotBg ? 'url("'+state.tarotBg+'")' : '';
+    const yb=$('#yanBackdrop');if(yb)yb.style.backgroundImage=state.wallpaper?'linear-gradient(180deg,rgba(35,31,27,.16),rgba(35,31,27,.48)),url('+state.wallpaper+')':'';
     $('#splashNameA').textContent = state.names.a || '小可爱';
     $('#splashNameB').textContent = state.names.b || '小朋友';
     deriveWallpaperTheme(state.wallpaper);
@@ -2458,6 +2552,7 @@
     }
     if(name === 'album'){ renderAlbum(); }
     if(name === 'diary'){ diaryScreen = 'home'; diaryRender(); }
+    if(name === 'yan'){ renderYan(); }
     if(name === 'gomoku'){
       initGomokuView();
       updateGmRoleUI();
@@ -2484,6 +2579,7 @@
       closeMsgToolbox();
       stopCamera();
       if(layer && layer.id === 'app-diary'){ diaryScreen = 'home'; }
+      if(layer && layer.id === 'app-yan'){ stopYanPlayback();renderYan(); }
     });
   });
 
@@ -2524,7 +2620,7 @@
   function activePhotoSource(){
     const open = $('.app-layer.open');
     const id = open ? open.id : '';
-    return ({'app-yychat':'yychat','app-mailbox':'yy信箱','app-diary':'日记','app-album':'相册','app-tarot':'塔罗','app-settings':'设置','app-gomoku':'五子棋'})[id] || '小手机';
+    return ({'app-yychat':'yychat','app-mailbox':'yy信箱','app-diary':'日记','app-album':'相册','app-tarot':'塔罗','app-settings':'设置','app-gomoku':'五子棋','app-yan':'言'})[id] || '小手机';
   }
   function cropRect(){
     const W=cropCanvas.width,H=cropCanvas.height;
@@ -4829,6 +4925,7 @@
     [['wallpaper','设置'],['chatBg','设置'],['tarotBg','塔罗'],['avatarThem','设置'],['avatarMe','设置']].forEach(function(x){if(addToAlbum(state[x[0]],x[1],false))changed=true;});
     Object.keys(trArtMap||{}).forEach(function(k){if(addToAlbum(trArtMap[k],'塔罗',false))changed=true;});
     state.widgets.forEach(function(w){if(addToAlbum(w.photo,'桌面小组件',false))changed=true;});
+    Object.keys(state.yan.images||{}).forEach(function(k){if(addToAlbum(state.yan.images[k],'言',false))changed=true;});
     state.library.papers.forEach(function(x){if(addToAlbum(x.src,'我的信纸',false))changed=true;});
     state.library.stickers.forEach(function(x){if(addToAlbum(x.src,'我的贴纸',false))changed=true;});
     state.messages.forEach(function(m){if(m.type==='image'&&addToAlbum(m.src,'yychat',false))changed=true;});
@@ -5029,7 +5126,7 @@
       el.style.transform='translate3d('+x+'px,'+y+'px,0)';el.style.width=(gridMetrics.cellW*d.c-9)+'px';el.style.height=(gridMetrics.rowH*d.r-13)+'px';
       el.innerHTML=(w.photo?'<img class="widget-photo" src="'+esc(w.photo)+'" alt="小组件照片">':'')+'<div class="widget-shade"></div>'+
         (w.type==='voice'?'<button class="widget-play" data-widget-play="'+esc(w.id)+'" aria-label="播放语音"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>':'')+
-        '<button class="widget-open" data-widget-open="'+esc(w.id)+'"><span>'+(w.type==='voice'?(w.audio?esc(w.audioName||'语音小组件'):'语音小组件 · 点击上传'):'相册小组件 · 点击替换')+'</span></button>'+
+        '<button class="widget-open" data-widget-open="'+esc(w.id)+'" aria-label="编辑小组件"></button>'+
         (!w.photo?'<div class="widget-empty">'+(w.type==='voice'?'一段声音<br>一张照片':'放入一张<br>喜欢的照片')+'</div>':'');
       gridEl.appendChild(el);
     });
@@ -5109,29 +5206,121 @@
   function cancelHomePress(){clearTimeout(homePressTimer);homePress=null;}
   gridEl.addEventListener('pointerup',cancelHomePress);gridEl.addEventListener('pointercancel',cancelHomePress);gridEl.addEventListener('contextmenu',function(e){if(e.target.closest('.home-widget')){e.preventDefault();return;}if(!e.target.closest('.app-icon')){e.preventDefault();openWidgetEditor();}});
 
+  /* ================= 言：语音库、封面与播放 ================= */
+  let yanPlayer=null,yanPlayingId=null,yanObjectUrl='',yanPlayToken=0,yanImageTarget=null,yanAudioMode='single';
+  function yanOpenDB(){return new Promise(function(resolve,reject){if(!window.indexedDB){reject(new Error('unsupported'));return;}const req=indexedDB.open('xiaoshouji-voice-library',1);req.onupgradeneeded=function(){req.result.createObjectStore('clips');};req.onsuccess=function(){resolve(req.result);};req.onerror=function(){reject(req.error);};});}
+  function yanWithStore(mode,action){return yanOpenDB().then(function(db){return new Promise(function(resolve,reject){let req;try{const tx=db.transaction('clips',mode);req=action(tx.objectStore('clips'));tx.oncomplete=function(){db.close();resolve(req?req.result:undefined);};tx.onerror=function(){db.close();reject(tx.error);};tx.onabort=function(){db.close();reject(tx.error);};}catch(e){db.close();reject(e);}});});}
+  function yanPutAudio(id,blob){return yanWithStore('readwrite',function(s){return s.put({id:id,blob:blob},id);});}
+  function yanGetAudio(id){return yanWithStore('readonly',function(s){return s.get(id);});}
+  function yanDeleteAudio(id){return yanWithStore('readwrite',function(s){return s.delete(id);});}
+  function blobToDataUrl(blob){return new Promise(function(resolve,reject){const r=new FileReader();r.onload=function(){resolve(String(r.result));};r.onerror=function(){reject(r.error);};r.readAsDataURL(blob);});}
+  function dataUrlToBlob(src){const parts=String(src).split(','),m=parts[0].match(/data:([^;]+)?(;base64)?/);if(parts.length<2||!m)throw new Error('audio format');const bin=m[2]?atob(parts.slice(1).join(',')):decodeURIComponent(parts.slice(1).join(',')),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Blob([bytes],{type:m[1]||'audio/wav'});}
+  async function readAllYanAudio(){
+    const result={},wanted={};state.yan.clips.forEach(function(c){wanted[c.id]=true;});const records=await yanWithStore('readonly',function(s){return s.getAll();})||[];
+    for(const rec of records)if(rec&&wanted[rec.id]&&rec.blob)result[rec.id]=await blobToDataUrl(rec.blob);
+    state.yan.clips.forEach(function(c){if(c.src)result[c.id]=c.src;});return result;
+  }
+  async function restoreYanAudio(audio){
+    const map=audio&&typeof audio==='object'?audio:{};state.yan.clips.forEach(function(c){if(c.src&&!map[c.id])map[c.id]=c.src;});
+    await yanWithStore('readwrite',function(s){s.clear();Object.keys(map).forEach(function(id){s.put({id:id,blob:dataUrlToBlob(map[id])},id);});return s.getAllKeys();});
+  }
+  function yanDuration(sec){sec=Math.max(0,Number(sec)||0);const m=Math.floor(sec/60),s=Math.floor(sec%60);return pad(m)+':'+pad(s);}
+  function yanWaveHTML(c){let seed=0;for(let i=0;i<c.id.length;i++)seed+=c.id.charCodeAt(i);let html='';for(let i=0;i<30;i++){const h=18+Math.round(Math.abs(Math.sin(seed*.17+i*.83))*72);html+='<i style="--h:'+h+';--i:'+i+'"></i>';}return html;}
+  function renderYan(){
+    const list=$('#yanList');if(!list)return;const clips=state.yan.clips.slice().reverse();$('#yanCount').textContent=state.yan.clips.length+' 条语音';$('#yanApplyImage').disabled=!clips.length;
+    list.innerHTML=clips.length?clips.map(function(c){const src=state.yan.images[c.imageId]||'',playing=yanPlayingId===c.id;return '<article class="yan-note '+(playing?'playing':'')+'" data-yan-note="'+esc(c.id)+'" style="'+(src?'background-image:url('+esc(src)+');':'')+'"><div class="yan-glass"><div class="yan-note-top"><button class="yan-play" data-yan-play="'+esc(c.id)+'" aria-label="'+(playing?'暂停':'播放')+' '+esc(c.name)+'">'+(playing?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>')+'</button><input class="yan-name" data-yan-name="'+esc(c.id)+'" value="'+esc(c.name)+'" maxlength="60" aria-label="语音名称"><span class="yan-duration">'+yanDuration(c.duration)+'</span></div><div class="yan-wave" aria-hidden="true">'+yanWaveHTML(c)+'</div><div class="yan-note-foot"><span>'+fmtDate(c.createdAt)+'</span><div class="yan-note-tools"><button class="yan-mini" data-yan-cover="'+esc(c.id)+'">换图片</button><button class="yan-mini" data-yan-delete="'+esc(c.id)+'">删除</button></div></div></div></article>';}).join(''):'<div class="yan-empty"><strong>留一段声音</strong>可以逐条上传，也可以把长语音剪成一条一条<br>透明语音条会保存在小手机里</div>';
+  }
+  function stopYanPlayback(){yanPlayToken++;if(yanPlayer){yanPlayer.pause();yanPlayer.src='';yanPlayer=null;}if(yanObjectUrl){URL.revokeObjectURL(yanObjectUrl);yanObjectUrl='';}yanPlayingId=null;}
+  async function yanPlay(id){
+    const clip=state.yan.clips.find(function(c){return c.id===id;});if(!clip)return;
+    if(yanPlayer&&yanPlayingId===id){stopYanPlayback();renderYan();return;}
+    stopYanPlayback();renderYan();const token=++yanPlayToken;
+    try{let src=clip.src||'';if(!src){const rec=await yanGetAudio(id);if(token!==yanPlayToken)return;if(!rec||!rec.blob)throw new Error('missing');yanObjectUrl=URL.createObjectURL(rec.blob);src=yanObjectUrl;}
+      if(token!==yanPlayToken)return;yanPlayer=new Audio(src);yanPlayingId=id;yanPlayer.onended=function(){stopYanPlayback();renderYan();};await yanPlayer.play();if(token===yanPlayToken)renderYan();
+    }catch(e){if(token===yanPlayToken){stopYanPlayback();renderYan();mbToast('语音读取或播放失败');}}
+  }
+  function readAudioDuration(file){return new Promise(function(resolve,reject){const url=URL.createObjectURL(file),a=new Audio();const timer=setTimeout(function(){URL.revokeObjectURL(url);reject(new Error('timeout'));},30000);a.preload='metadata';a.onloadedmetadata=function(){clearTimeout(timer);const d=a.duration;URL.revokeObjectURL(url);if(Number.isFinite(d)&&d>0)resolve(d);else reject(new Error('duration'));};a.onerror=function(){clearTimeout(timer);URL.revokeObjectURL(url);reject(new Error('audio'));};a.src=url;});}
+  function validAudioFile(f){return !!f&&((f.type&&f.type.indexOf('audio/')===0)||/\.(mp3|wav|m4a|aac|ogg|oga|flac|webm)$/i.test(f.name||''));}
+  function yanBaseName(name){return String(name||'一条声音').replace(/\.[^.]+$/,'');}
+  async function uploadYanSingle(f){
+    if(!validAudioFile(f)){mbToast('请选择可播放的音频文件');return;}if(f.size>100*1024*1024){mbToast('单条语音请控制在 100 MB 以内');return;}
+    mbToast('正在读取语音…');try{const duration=await readAudioDuration(f),id='yv'+Date.now()+Math.random().toString(36).slice(2,6);await yanPutAudio(id,f);state.yan.clips.push({id:id,name:yanBaseName(f.name),duration:duration,imageId:'',src:'',createdAt:Date.now()});save();renderYan();mbToast('语音已保存到「言」');}catch(e){mbToast('无法读取这段语音，请换常用音频格式');}
+  }
+  function chooseYanImage(target){yanImageTarget=target;$('#yanImageInput').click();}
+  $('#yanUploadSingle').addEventListener('click',function(){yanAudioMode='single';$('#yanAudioInput').click();});
+  $('#yanHeaderAdd').addEventListener('click',function(){yanAudioMode='single';$('#yanAudioInput').click();});
+  $('#yanUploadLong').addEventListener('click',function(){yanAudioMode='long';$('#yanAudioInput').click();});
+  $('#yanApplyImage').addEventListener('click',function(){if(state.yan.clips.length)chooseYanImage({all:true});});
+  $('#yanAudioInput').addEventListener('change',function(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(yanAudioMode==='long')openYanCutter(f);else uploadYanSingle(f);});
+  $('#yanImageInput').addEventListener('change',async function(e){const f=e.target.files&&e.target.files[0];e.target.value='';const target=yanImageTarget;yanImageTarget=null;if(!f||!target)return;try{const src=await cropImageFile(f,1000,.86);if(!src)return;let imageId=Object.keys(state.yan.images).find(function(k){return state.yan.images[k]===src;});if(!imageId){imageId='yi'+Date.now()+Math.random().toString(36).slice(2,5);state.yan.images[imageId]=src;}addToAlbum(src,'言',false);state.yan.clips.forEach(function(c){if(target.all||c.id===target.id)c.imageId=imageId;});save();renderYan();mbToast(target.all?'所有语音条已套用同一张图片':'语音条图片已更换');}catch(_){mbToast('图片处理失败');}});
+  $('#yanList').addEventListener('click',async function(e){const play=e.target.closest('[data-yan-play]');if(play){yanPlay(play.dataset.yanPlay);return;}const cover=e.target.closest('[data-yan-cover]');if(cover){chooseYanImage({id:cover.dataset.yanCover});return;}const del=e.target.closest('[data-yan-delete]');if(!del)return;const id=del.dataset.yanDelete,clip=state.yan.clips.find(function(c){return c.id===id;});if(!clip||!confirm('删除「'+clip.name+'」这条语音？'))return;if(yanPlayingId===id)stopYanPlayback();state.yan.clips=state.yan.clips.filter(function(c){return c.id!==id;});try{await yanDeleteAudio(id);}catch(_){}save();renderYan();mbToast('语音已删除');});
+  $('#yanList').addEventListener('input',function(e){const input=e.target.closest('[data-yan-name]');if(!input)return;const c=state.yan.clips.find(function(x){return x.id===input.dataset.yanName;});if(c){c.name=input.value;save();}});
+  $('#yanList').addEventListener('focusout',function(e){const input=e.target.closest('[data-yan-name]');if(!input)return;const c=state.yan.clips.find(function(x){return x.id===input.dataset.yanName;});if(c&&!c.name.trim()){c.name='一条声音';input.value=c.name;save();}});
+
+  /* 言：长语音在线波形剪切 */
+  let yanCut={file:null,buffer:null,url:'',start:0,end:0,segments:[],peaks:[],drag:null,busy:false,previewing:false};
+  const yanWaveCanvas=$('#yanWaveCanvas'),yanWaveCtx=yanWaveCanvas.getContext('2d'),yanCutPreview=$('#yanCutPreview');
+  function yanCutTime(x){const r=yanWaveCanvas.getBoundingClientRect();return yanCut.buffer?clamp((x-r.left)/Math.max(1,r.width)*yanCut.buffer.duration,0,yanCut.buffer.duration):0;}
+  function yanCutSyncInputs(){if(!yanCut.buffer)return;$('#yanCutStart').value=yanCut.start.toFixed(1);$('#yanCutEnd').value=yanCut.end.toFixed(1);$('#yanCutStart').max=yanCut.buffer.duration;$('#yanCutEnd').max=yanCut.buffer.duration;}
+  function drawYanWave(){
+    const r=yanWaveCanvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(1,r.width),h=150;yanWaveCanvas.width=Math.round(w*dpr);yanWaveCanvas.height=Math.round(h*dpr);yanWaveCtx.setTransform(dpr,0,0,dpr,0,0);const ctx=yanWaveCtx;ctx.clearRect(0,0,w,h);ctx.fillStyle='#e8e0d6';ctx.fillRect(0,0,w,h);if(!yanCut.buffer)return;
+    const duration=yanCut.buffer.duration,sx=yanCut.start/duration*w,ex=yanCut.end/duration*w,mid=h/2;ctx.strokeStyle='rgba(94,70,48,.32)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,mid);ctx.lineTo(w,mid);ctx.stroke();
+    const step=w/yanCut.peaks.length;for(let i=0;i<yanCut.peaks.length;i++){const x=i*step+step/2,amp=Math.max(2,yanCut.peaks[i]*(h-24)/2),selected=x>=sx&&x<=ex;ctx.strokeStyle=selected?'#886246':'rgba(97,75,57,.42)';ctx.lineWidth=Math.max(1,step*.46);ctx.beginPath();ctx.moveTo(x,mid-amp);ctx.lineTo(x,mid+amp);ctx.stroke();}
+    ctx.fillStyle='rgba(216,189,164,.15)';ctx.fillRect(sx,0,Math.max(0,ex-sx),h);[sx,ex].forEach(function(x){ctx.strokeStyle='#765139';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,7);ctx.lineTo(x,h-7);ctx.stroke();ctx.fillStyle='#f9f5ee';ctx.strokeStyle='#765139';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,mid,7,0,Math.PI*2);ctx.fill();ctx.stroke();});
+  }
+  function renderYanSegments(){const box=$('#yanSegments');box.innerHTML=yanCut.segments.length?yanCut.segments.map(function(s,i){return '<div class="yan-segment"><strong>第 '+pad(i+1)+' 条</strong><span>'+yanDuration(s.start)+' — '+yanDuration(s.end)+' · '+(s.end-s.start).toFixed(1)+' 秒</span><button data-yan-segment-delete="'+i+'" aria-label="删除第 '+pad(i+1)+' 段">删除</button></div>';}).join(''):'<div class="yan-cut-status">还没有分段。可添加当前选区，或按固定秒数均分整段语音。</div>';}
+  function closeYanCutter(){if(yanCut.busy){mbToast('正在保存分段，请稍候');return;}yanCutPreview.pause();yanCutPreview.removeAttribute('src');yanCutPreview.load();if(yanCut.url)URL.revokeObjectURL(yanCut.url);yanCut={file:null,buffer:null,url:'',start:0,end:0,segments:[],peaks:[],drag:null,busy:false,previewing:false};$('#yanCutModal').hidden=true;$('#yanCutSave').disabled=false;}
+  async function openYanCutter(f){
+    if(!validAudioFile(f)){mbToast('请选择可剪切的音频文件');return;}if(f.size>100*1024*1024){mbToast('长语音请控制在 100 MB 以内');return;}
+    closeYanCutter();$('#yanCutModal').hidden=false;$('#yanCutInfo').textContent=f.name+' · 正在解析波形…';$('#yanCutStatus').textContent='首次打开需要读取音频，请稍候。';$('#yanCutSave').disabled=true;renderYanSegments();
+    try{const buffer=await f.arrayBuffer(),AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('unsupported');const ctx=new AC(),audio=await ctx.decodeAudioData(buffer);ctx.close().catch(function(){});const peaks=[],channel=audio.getChannelData(0),blocks=360,block=channel.length/blocks;for(let i=0;i<blocks;i++){let peak=0;const from=Math.floor(i*block),to=Math.min(channel.length,Math.floor((i+1)*block)),stride=Math.max(1,Math.floor((to-from)/140));for(let j=from;j<to;j+=stride)peak=Math.max(peak,Math.abs(channel[j]));peaks.push(peak);}
+      yanCut.file=f;yanCut.buffer=audio;yanCut.url=URL.createObjectURL(f);yanCut.start=0;yanCut.end=Math.min(10,audio.duration);yanCut.peaks=peaks;yanCut.segments=[];yanCutPreview.src=yanCut.url;$('#yanCutInfo').textContent=f.name+' · '+yanDuration(audio.duration)+' · 拖动圆形手柄调整起止点，拖动选区可整体移动';$('#yanCutStatus').textContent='波形已就绪。每段会保存为独立语音条。';$('#yanCutSave').disabled=false;yanCutSyncInputs();renderYanSegments();requestAnimationFrame(drawYanWave);
+    }catch(e){$('#yanCutInfo').textContent='无法解码这段音频';$('#yanCutStatus').textContent='请使用浏览器支持的 MP3、WAV、M4A、AAC、OGG 或 FLAC 文件。';}
+  }
+  yanWaveCanvas.addEventListener('pointerdown',function(e){if(!yanCut.buffer||yanCut.busy||e.button>0)return;e.preventDefault();const r=yanWaveCanvas.getBoundingClientRect(),t=yanCutTime(e.clientX),sx=yanCut.start/yanCut.buffer.duration*r.width+r.left,ex=yanCut.end/yanCut.buffer.duration*r.width+r.left;let mode;if(Math.abs(e.clientX-sx)<18)mode='start';else if(Math.abs(e.clientX-ex)<18)mode='end';else if(t>yanCut.start&&t<yanCut.end)mode='range';else{yanCut.start=clamp(t,0,Math.max(0,yanCut.buffer.duration-.2));yanCut.end=Math.min(yanCut.buffer.duration,yanCut.start+Math.min(10,yanCut.buffer.duration-yanCut.start));mode='end';}yanCut.drag={id:e.pointerId,mode:mode,last:t};try{yanWaveCanvas.setPointerCapture(e.pointerId);}catch(_){}yanCutSyncInputs();drawYanWave();});
+  yanWaveCanvas.addEventListener('pointermove',function(e){const drag=yanCut.drag;if(!drag||drag.id!==e.pointerId||!yanCut.buffer)return;e.preventDefault();const t=yanCutTime(e.clientX),duration=yanCut.buffer.duration;if(drag.mode==='start')yanCut.start=clamp(t,0,Math.max(0,yanCut.end-.15));else if(drag.mode==='end')yanCut.end=clamp(t,Math.min(duration,yanCut.start+.15),duration);else{const len=yanCut.end-yanCut.start,delta=t-drag.last;let start=clamp(yanCut.start+delta,0,duration-len);yanCut.start=start;yanCut.end=start+len;}drag.last=t;yanCutSyncInputs();drawYanWave();});
+  function endYanWaveDrag(e){if(yanCut.drag&&yanCut.drag.id===e.pointerId)yanCut.drag=null;}yanWaveCanvas.addEventListener('pointerup',endYanWaveDrag);yanWaveCanvas.addEventListener('pointercancel',endYanWaveDrag);
+  $('#yanCutStart').addEventListener('change',function(){if(!yanCut.buffer)return;yanCut.start=clamp(Number($('#yanCutStart').value)||0,0,Math.max(0,yanCut.end-.15));yanCutSyncInputs();drawYanWave();});
+  $('#yanCutEnd').addEventListener('change',function(){if(!yanCut.buffer)return;yanCut.end=clamp(Number($('#yanCutEnd').value)||0,Math.min(yanCut.buffer.duration,yanCut.start+.15),yanCut.buffer.duration);yanCutSyncInputs();drawYanWave();});
+  yanCutPreview.addEventListener('timeupdate',function(){if(yanCut.previewing&&yanCut.buffer&&yanCutPreview.currentTime>=yanCut.end){yanCutPreview.pause();yanCut.previewing=false;}});
+  $('#yanPreviewSegment').addEventListener('click',function(){if(!yanCut.buffer)return;yanCutPreview.currentTime=yanCut.start;yanCut.previewing=true;yanCutPreview.play().catch(function(){yanCut.previewing=false;mbToast('选区试听失败');});});
+  $('#yanAddSegment').addEventListener('click',function(){if(!yanCut.buffer||yanCut.busy)return;if(yanCut.segments.length>=100){mbToast('一次最多保存 100 段');return;}if(yanCut.end-yanCut.start<.15){mbToast('选区太短，请调整起止点');return;}yanCut.segments.push({start:yanCut.start,end:yanCut.end});const next=yanCut.end;yanCut.start=next;yanCut.end=Math.min(yanCut.buffer.duration,next+Math.max(.15,yanCut.segments[yanCut.segments.length-1].end-yanCut.segments[yanCut.segments.length-1].start));yanCutSyncInputs();drawYanWave();renderYanSegments();});
+  $('#yanEqualSegments').addEventListener('click',function(){if(!yanCut.buffer||yanCut.busy)return;const step=clamp(Number($('#yanCutStep').value)||10,1,600),count=Math.ceil(yanCut.buffer.duration/step);if(count>100){mbToast('分段会超过 100 条，请增大每段秒数');return;}yanCut.segments=[];for(let t=0;t<yanCut.buffer.duration;t+=step)yanCut.segments.push({start:t,end:Math.min(yanCut.buffer.duration,t+step)});$('#yanCutStep').value=step;renderYanSegments();mbToast('已生成 '+yanCut.segments.length+' 个分段，可再逐段调整选区');});
+  $('#yanSegments').addEventListener('click',function(e){const b=e.target.closest('[data-yan-segment-delete]');if(!b||yanCut.busy)return;yanCut.segments.splice(Number(b.dataset.yanSegmentDelete),1);renderYanSegments();});
+  function encodeWavRange(buffer,start,end){
+    const channels=Math.min(2,buffer.numberOfChannels),rate=buffer.sampleRate,from=Math.max(0,Math.floor(start*rate)),to=Math.min(buffer.length,Math.ceil(end*rate)),frames=Math.max(1,to-from),bytes=44+frames*channels*2,ab=new ArrayBuffer(bytes),v=new DataView(ab);function text(offset,s){for(let i=0;i<s.length;i++)v.setUint8(offset+i,s.charCodeAt(i));}text(0,'RIFF');v.setUint32(4,bytes-8,true);text(8,'WAVE');text(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,channels,true);v.setUint32(24,rate,true);v.setUint32(28,rate*channels*2,true);v.setUint16(32,channels*2,true);v.setUint16(34,16,true);text(36,'data');v.setUint32(40,frames*channels*2,true);const data=[];for(let c=0;c<channels;c++)data.push(buffer.getChannelData(c));let offset=44;for(let i=0;i<frames;i++)for(let c=0;c<channels;c++){const sample=clamp(data[c][from+i]||0,-1,1);v.setInt16(offset,sample<0?sample*32768:sample*32767,true);offset+=2;}return new Blob([ab],{type:'audio/wav'});
+  }
+  $('#yanCutSave').addEventListener('click',async function(){
+    if(!yanCut.buffer||yanCut.busy)return;if(!yanCut.segments.length){mbToast('请先添加选区，或使用整段均分');return;}yanCut.busy=true;$('#yanCutSave').disabled=true;const base=yanBaseName(yanCut.file.name);let done=0;
+    try{for(const seg of yanCut.segments.slice()){$('#yanCutStatus').textContent='正在保存第 '+(done+1)+' / '+yanCut.segments.length+' 段…';const blob=encodeWavRange(yanCut.buffer,seg.start,seg.end),id='yv'+Date.now()+Math.random().toString(36).slice(2,7);await yanPutAudio(id,blob);state.yan.clips.push({id:id,name:base+' · '+pad(state.yan.clips.length+1),duration:seg.end-seg.start,imageId:'',src:'',createdAt:Date.now()+done});done++;await new Promise(function(r){setTimeout(r,0);});}save();renderYan();yanCut.busy=false;closeYanCutter();mbToast('已保存 '+done+' 条语音');}
+    catch(e){yanCut.segments=yanCut.segments.slice(done);yanCut.busy=false;$('#yanCutSave').disabled=false;save();renderYan();renderYanSegments();$('#yanCutStatus').textContent='已保存 '+done+' 段，剩余分段保存失败，请重试。';}
+  });
+  $('#yanCutClose').addEventListener('click',closeYanCutter);$('#yanCutCancel').addEventListener('click',closeYanCutter);window.addEventListener('resize',function(){if(!$('#yanCutModal').hidden)drawYanWave();});
+
   /* ================= 完整备份与本机恢复点 ================= */
   const BACKUP_INTERVAL=15*24*60*60*1000;
   function backupDB(){return new Promise(function(resolve,reject){if(!window.indexedDB){reject(new Error('unsupported'));return;}const req=indexedDB.open('xiaoshouji-safe-backup',1);req.onupgradeneeded=function(){req.result.createObjectStore('snapshots');};req.onsuccess=function(){resolve(req.result);};req.onerror=function(){reject(req.error);};});}
   async function writeRestorePoint(manual){
-    try{const db=await backupDB(),tx=db.transaction('snapshots','readwrite'),store=tx.objectStore('snapshots'),now=Date.now();state.backup.lastRestorePointAt=now;store.put({createdAt:now,state:JSON.parse(JSON.stringify(state)),tarotArt:Object.assign({},trArtMap)},'latest');store.put({createdAt:now,state:JSON.parse(JSON.stringify(state)),tarotArt:Object.assign({},trArtMap)},'point-'+now);const keys=await new Promise(function(resolve,reject){const r=store.getAllKeys();r.onsuccess=function(){resolve(r.result);};r.onerror=function(){reject(r.error);};});keys.filter(function(k){return String(k).indexOf('point-')===0;}).sort().reverse().slice(3).forEach(function(k){store.delete(k);});await new Promise(function(resolve,reject){tx.oncomplete=resolve;tx.onerror=function(){reject(tx.error);};});db.close();localStorage.setItem(LS_KEY,JSON.stringify(state));refreshBackupStatus();if(manual)mbToast('本机恢复点已创建，保留最近 3 个');return true;}catch(e){if(manual)mbToast('恢复点创建失败，请使用导出备份');return false;}
+    try{const yanAudio=await readAllYanAudio(),db=await backupDB(),tx=db.transaction('snapshots','readwrite'),store=tx.objectStore('snapshots'),now=Date.now(),snapshot={createdAt:now,state:JSON.parse(JSON.stringify(state)),tarotArt:Object.assign({},trArtMap),yanAudio:yanAudio};state.backup.lastRestorePointAt=now;snapshot.state.backup.lastRestorePointAt=now;store.put(snapshot,'latest');store.put(snapshot,'point-'+now);const keys=await new Promise(function(resolve,reject){const r=store.getAllKeys();r.onsuccess=function(){resolve(r.result);};r.onerror=function(){reject(r.error);};});keys.filter(function(k){return String(k).indexOf('point-')===0;}).sort().reverse().slice(3).forEach(function(k){store.delete(k);});await new Promise(function(resolve,reject){tx.oncomplete=resolve;tx.onerror=function(){reject(tx.error);};});db.close();localStorage.setItem(LS_KEY,JSON.stringify(state));refreshBackupStatus();if(manual)mbToast('本机恢复点已创建，保留最近 3 个');return true;}catch(e){if(manual)mbToast('恢复点创建失败，请使用导出备份');return false;}
   }
   function maybeAutoRestorePoint(){if(Date.now()-(state.backup.lastRestorePointAt||0)>24*60*60*1000)writeRestorePoint(false);}
-  function refreshBackupStatus(){const el=$('#backupStatus');if(!el)return;const ex=state.backup.lastExportAt,r=state.backup.lastRestorePointAt;el.innerHTML='每 15 天提醒一次备份<br>上次导出：'+(ex?fmtDate(ex):'尚未导出')+'<br>本机恢复点：'+(r?fmtDate(r):'尚未创建')+'<br><span style="font-size:11px;">完整备份包含照片、日记、信纸、语音和牌面</span>';}
+  function refreshBackupStatus(){const el=$('#backupStatus');if(!el)return;const ex=state.backup.lastExportAt,r=state.backup.lastRestorePointAt;el.innerHTML='每 15 天提醒一次备份<br>上次导出：'+(ex?fmtDate(ex):'尚未导出')+'<br>本机恢复点：'+(r?fmtDate(r):'尚未创建')+'<br><span style="font-size:11px;">完整备份包含照片、日记、信纸、语音条和牌面</span>';}
   function checkBackupReminder(){if(Date.now()-(state.backup.lastReminderAt||0)>=BACKUP_INTERVAL)$('#backupModal').hidden=false;}
-  function exportCompleteBackup(){
-    const now=Date.now();state.backup.lastExportAt=now;state.backup.lastReminderAt=now;save();
-    const payload={app:'小手机',version:3,exportedAt:new Date(now).toISOString(),state:state,tarotArt:trArtMap};
-    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a'),d=new Date();a.href=url;a.download='小手机完整备份-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1800);refreshBackupStatus();writeRestorePoint(false);mbToast('完整备份已导出');
+  async function exportCompleteBackup(){
+    try{const yanAudio=await readAllYanAudio(),now=Date.now();state.backup.lastExportAt=now;state.backup.lastReminderAt=now;save();
+      const payload={app:'小手机',version:4,exportedAt:new Date(now).toISOString(),state:state,tarotArt:trArtMap,yanAudio:yanAudio};
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a'),d=new Date();a.href=url;a.download='小手机完整备份-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1800);refreshBackupStatus();writeRestorePoint(false);mbToast('完整备份已导出');
+    }catch(e){mbToast('备份读取失败，请稍后重试');}
   }
-  function applyImportedPayload(payload){
+  async function applyImportedPayload(payload){
     const raw=payload&&payload.state?payload.state:payload;if(!raw||typeof raw!=='object')throw new Error('格式错误');
-    state=normalizeState(raw);if(payload&&payload.tarotArt)trArtMap=Object.assign({},payload.tarotArt);saveTarotArt();save();applyTheme();refreshSettingsUI();applyLayout();renderMessages();updateRoleUI();updateGmRoleUI();loadGomokuState();initGomokuView();trBuildDeck();trRenderAll();trLayout(false);renderAlbum();diaryScreen='home';diaryRender();refreshBackupStatus();
+    state=normalizeState(raw);await restoreYanAudio(payload&&payload.yanAudio);if(payload&&payload.tarotArt)trArtMap=Object.assign({},payload.tarotArt);saveTarotArt();save();applyTheme();refreshSettingsUI();applyLayout();renderMessages();updateRoleUI();updateGmRoleUI();loadGomokuState();initGomokuView();trBuildDeck();trRenderAll();trLayout(false);renderAlbum();diaryScreen='home';diaryRender();renderYan();refreshBackupStatus();
   }
   $('#backupNow').addEventListener('click',function(){$('#backupModal').hidden=true;exportCompleteBackup();});
   $('#backupLater').addEventListener('click',function(){state.backup.lastReminderAt=Date.now();save();$('#backupModal').hidden=true;mbToast('15 天后会再次提醒');});
   $('#createRestorePoint').addEventListener('click',function(){writeRestorePoint(true);});
   $('#restoreLatest').addEventListener('click',async function(){
-    try{const db=await backupDB(),tx=db.transaction('snapshots','readonly'),data=await new Promise(function(resolve,reject){const r=tx.objectStore('snapshots').get('latest');r.onsuccess=function(){resolve(r.result);};r.onerror=function(){reject(r.error);};});db.close();if(!data){mbToast('还没有本机恢复点');return;}if(!confirm('用 '+fmtDate(data.createdAt)+' 的恢复点覆盖当前数据？建议先导出当前备份。'))return;applyImportedPayload({state:data.state,tarotArt:data.tarotArt});mbToast('已恢复最近的本机恢复点');}catch(_){mbToast('读取恢复点失败');}
+    try{const db=await backupDB(),tx=db.transaction('snapshots','readonly'),data=await new Promise(function(resolve,reject){const r=tx.objectStore('snapshots').get('latest');r.onsuccess=function(){resolve(r.result);};r.onerror=function(){reject(r.error);};});db.close();if(!data){mbToast('还没有本机恢复点');return;}if(!confirm('用 '+fmtDate(data.createdAt)+' 的恢复点覆盖当前数据？建议先导出当前备份。'))return;await applyImportedPayload({state:data.state,tarotArt:data.tarotArt,yanAudio:data.yanAudio});mbToast('已恢复最近的本机恢复点');}catch(_){mbToast('读取恢复点失败');}
   });
 
   /* 通用弹窗关闭与键盘退出 */
@@ -5340,11 +5529,11 @@
   $('#importInput').addEventListener('change', function(e){
     const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
     const reader=new FileReader();
-    reader.onload=function(){
+    reader.onload=async function(){
       try{
         const data=JSON.parse(String(reader.result));
         if(!confirm('导入会覆盖当前小手机数据，建议先导出当前备份。确定继续吗？'))return;
-        applyImportedPayload(data);
+        await applyImportedPayload(data);
         alert('完整备份已恢复');
       }catch(err){alert('导入失败：请选择小手机导出的 JSON 备份文件');}
     };
@@ -5369,6 +5558,7 @@
   collectExistingPhotos();
   renderAlbum();
   diaryRender();
+  renderYan();
   refreshBackupStatus();
   setTimeout(checkBackupReminder,1400);
 
